@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Calligraphy Text Generator – Create & Download PNG, SVG Online</title>
+    <meta name="description"
+        content="Create beautiful calligraphy text instantly using our free calligraphy text generator. Download PNG, JPG or SVG files and copy stylish calligraphy fonts online for weddings, logos, Instagram and more.">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+    <link rel="stylesheet" href="css/fonts.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="hero-header-wrapper">
+        <div class="hero-nav">
+            <div class="hero-brand">Calligraphy Studio</div>
+        </div>
+        <section class="hero-section">
+            <h1 class="hero-title">Calligraphy Text Generator</h1>
+            <p class="hero-description">
+                Instantly craft beautiful, high-resolution typographic artwork right in your browser.
+            </p>
+            <button class="hero-cta-btn"
+                onclick="document.querySelector('.main-layout').scrollIntoView({behavior: 'smooth'})">Get
+                Started</button>
+        </section>
+    </header>
+
+    <div class="app-wrapper">
+
+        <div class="main-layout">
+            <!-- Sidebar Controls -->
+            <div class="controls glass-panel">
+                <div class="control-section">
+                    <h3>Text</h3>
+                    <label for="textInput" class="visually-hidden">Main Text Input</label>
+                    <textarea id="textInput" maxlength="50" placeholder="Type something beautiful..."></textarea>
+                    <div id="charCountDisplay" class="char-count">0 / 50</div>
+                </div>
+
+                <div class="control-section">
+                    <h3>Typography</h3>
+                    <div class="control-group">
+                        <span class="pseudo-label">Text Alignment</span>
+                        <div class="alignment-toggles">
+                            <button id="alignLeft" class="align-btn">Left</button>
+                            <button id="alignCenter" class="align-btn active">Center</button>
+                            <button id="alignRight" class="align-btn">Right</button>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label for="fontSize">Font Size</label>
+                        <input type="range" id="fontSize" min="20" max="150" value="60">
+                    </div>
+                    <div class="control-group">
+                        <label for="letterSpacing">Letter Spacing</label>
+                        <input type="range" id="letterSpacing" min="-5" max="20" value="0">
+                    </div>
+                    <div class="control-group">
+                        <label for="lineHeight">Line Height</label>
+                        <input type="range" id="lineHeight" min="0.8" max="3" step="0.1" value="1.2">
+                    </div>
+                    <div class="control-group">
+                        <label for="strokeWidth">Stroke Width</label>
+                        <input type="range" id="strokeWidth" min="0" max="5" step="0.1" value="0">
+                    </div>
+                    <div class="color-picker">
+                        <label for="strokeColor">Stroke Color</label>
+                        <input type="color" id="strokeColor" value="#000000">
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>Colors</h3>
+                    <div class="color-controls">
+                        <div class="color-picker">
+                            <label for="textColor">Text Color</label>
+                            <input type="color" id="textColor" value="#0f172a">
+                        </div>
+                        <div class="color-picker">
+                            <label for="bgColor">Background</label>
+                            <input type="color" id="bgColor" value="#ffffff">
+                        </div>
+                    </div>
+                    <div class="preset-controls">
+                        <span class="pseudo-label">Presets</span>
+                        <div class="preset-pills">
+                            <button class="preset-btn" data-bg="#ffffff">White</button>
+                            <button class="preset-btn" data-bg="#1e293b" data-text="#ffffff">Black</button>
+                            <button class="preset-btn" data-bg="#fdfbf7">Paper</button>
+                            <button class="preset-btn"
+                                data-bg="linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)"
+                                data-text="#ffffff">IG</button>
+                            <button class="preset-btn" data-bg="transparent">None</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>Shadow</h3>
+                    <div class="control-group">
+                        <label for="shadowX">Offset X</label>
+                        <input type="range" id="shadowX" min="-50" max="50" value="0">
+                    </div>
+                    <div class="control-group">
+                        <label for="shadowY">Offset Y</label>
+                        <input type="range" id="shadowY" min="-50" max="50" value="0">
+                    </div>
+                    <div class="control-group">
+                        <label for="shadowBlur">Blur Radius</label>
+                        <input type="range" id="shadowBlur" min="0" max="100" value="0">
+                    </div>
+                    <div class="color-picker">
+                        <label for="shadowColor">Shadow Color</label>
+                        <input type="color" id="shadowColor" value="#000000">
+                    </div>
+                </div>
+
+                <div class="control-section" id="gradientSection">
+                    <h3>Gradient</h3>
+                    <div class="toggle-row">
+                        <label class="toggle-label" for="gradientToggle">
+                            <input type="checkbox" id="gradientToggle">
+                            <span class="toggle-text">Enable Gradient</span>
+                        </label>
+                    </div>
+                    <div class="gradient-controls" id="gradientControls">
+                        <div class="color-controls">
+                            <div class="color-picker">
+                                <label for="gradientColor1">Color 1</label>
+                                <input type="color" id="gradientColor1" value="#7c5cff">
+                            </div>
+                            <div class="color-picker">
+                                <label for="gradientColor2">Color 2</label>
+                                <input type="color" id="gradientColor2" value="#ff6bcb">
+                            </div>
+                        </div>
+                        <div class="control-group">
+                            <label for="gradientDirection">Direction</label>
+                            <select id="gradientDirection" class="select-input">
+                                <option value="to right">Left &rarr; Right</option>
+                                <option value="to left">Right &rarr; Left</option>
+                                <option value="to bottom">Top &rarr; Bottom</option>
+                                <option value="to top">Bottom &rarr; Top</option>
+                                <option value="135deg">Diagonal ↘</option>
+                                <option value="45deg">Diagonal ↗</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main View Area -->
+            <div class="preview-section">
+                <!-- Quick Templates -->
+                <div class="quick-templates">
+                    <button class="template-btn" data-template="logo">✨ Logo</button>
+                    <button class="template-btn" data-template="signature">🖋️ Signature</button>
+                    <button class="template-btn" data-template="ig">📸 Instagram Post</button>
+                    <button class="template-btn" data-template="wedding">💌 Wedding Card</button>
+                </div>
+
+                <!-- Canvas Size System -->
+                <div class="canvas-size-system">
+                    <span class="pseudo-label">Aspect Ratio:</span>
+                    <div class="preset-group">
+                        <button class="preset-btn canvas-btn active" data-w="auto" data-h="auto">Auto</button>
+                        <button class="preset-btn canvas-btn" data-w="1080" data-h="1080">Square</button>
+                        <button class="preset-btn canvas-btn" data-w="1920" data-h="1080">Landscape</button>
+                        <button class="preset-btn canvas-btn" data-w="1080" data-h="1350">Portrait</button>
+                        <button class="preset-btn canvas-btn" data-w="custom" data-h="custom">Custom</button>
+                    </div>
+
+                    <div id="aspectRatioResolution"
+                        style="font-size: 0.8rem; color: var(--text-muted); font-weight: 500; min-width: 140px; text-align: left;">
+                        Current: Auto
+                    </div>
+
+                    <div id="customCanvasInputs" style="display: none;">
+                        <label for="customCanvasW" class="visually-hidden">Custom Canvas Width</label>
+                        <input type="number" id="customCanvasW" placeholder="W" min="100" max="4000">
+                        <span class="multiply-icon">×</span>
+                        <label for="customCanvasH" class="visually-hidden">Custom Canvas Height</label>
+                        <input type="number" id="customCanvasH" placeholder="H" min="100" max="4000">
+                    </div>
+                </div>
+
+                <!-- Master Preview Container -->
+                <div id="preview-container">
+                    <div id="preview">Your Text</div>
+                </div>
+
+                <!-- Export Options -->
+                <div class="export-options-container">
+                    <div class="export-settings">
+                        <label class="toggle-label" for="transparentPNG">
+                            <input type="checkbox" id="transparentPNG">
+                            <span class="toggle-text">Transparent Background (PNG)</span>
+                        </label>
+                        <div class="scale-selector">
+                            <label for="exportScale">Scale:</label>
+                            <select id="exportScale" class="select-input">
+                                <option value="1">1x</option>
+                                <option value="2">2x</option>
+                                <option value="4">4x</option>
+                            </select>
+                        </div>
+                        <div id="exportResolutionLabel" style="font-size: 0.8rem; color: var(--text-muted);">
+                            Resolution: Auto
+                        </div>
+                    </div>
+
+                    <div class="export-actions">
+                        <button class="action-btn ghost-btn" id="saveDesign" aria-label="Save Design">💾 Save
+                            Design</button>
+                        <button class="action-btn tertiary-btn" id="btnCopy" aria-label="Copy to Clipboard">Copy
+                            Text</button>
+                        <button class="action-btn ghost-btn" id="btnJPG" aria-label="Download as JPG">JPG</button>
+                        <button class="action-btn ghost-btn" id="btnSVG"
+                            aria-label="Download as Vector SVG">SVG</button>
+                        <button class="action-btn primary-btn" id="btnPNG" aria-label="Download as PNG">Download
+                            PNG</button>
+                    </div>
+                </div>
+
+                <!-- Font Selection Grid -->
+                <div class="font-selection-area">
+                    <div class="font-search-header">
+                        <h2>Select Font</h2>
+                        <label for="fontSearch" class="visually-hidden">Search Fonts</label>
+                        <input type="text" id="fontSearch" placeholder="Search fonts...">
+                    </div>
+                    <div class="category-tabs" id="categoryTabs">
+                        <button class="category-btn active" data-category="all">All</button>
+                        <button class="category-btn" data-category="wedding">Wedding</button>
+                        <button class="category-btn" data-category="signature">Signature</button>
+                        <button class="category-btn" data-category="modern">Modern</button>
+                        <button class="category-btn" data-category="decorative">Decorative</button>
+                    </div>
+                    <div id="fontGrid" class="font-grid">
+                        <!-- Cards will be injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEO Content Blocks -->
+        <section class="seo-content-block">
+            <div class="seo-grid">
+                <article class="seo-section">
+                    <h2>What is a Calligraphy Text Generator?</h2>
+                    <p>
+                        A calligraphy text generator is an intuitive online design tool that instantly transforms your
+                        standard typing into sophisticated, hand-lettered cursive and formal scripts. Instead of
+                        downloading heavy premium fonts or relying on complex software like Photoshop, our browser-based
+                        engine automatically renders high-quality typographic artwork in real-time. It empowers
+                        creators, brides, and social media influencers to craft stunning typography with absolute ease,
+                        offering complete control over stroke widths, intricate gradients, and precise letter spacing.
+                    </p>
+                </article>
+
+                <article class="seo-section">
+                    <h2>How to Use the Calligraphy Generator</h2>
+                    <ul>
+                        <li><strong>Step 1:</strong> Type your desired phrase into the main text input area.</li>
+                        <li><strong>Step 2:</strong> Browse the live grid to select your favorite cursive or formal
+                            script.</li>
+                        <li><strong>Step 3:</strong> Fine-tune the font size, letter spacing, colors, and drop shadows
+                            using the sidebar controls.</li>
+                        <li><strong>Step 4:</strong> Copy the text directly, or download your masterpiece as a
+                            transparent PNG, JPG, or SVG!</li>
+                    </ul>
+                </article>
+
+                <article class="seo-section">
+                    <h2>Where Can You Use Calligraphy Fonts?</h2>
+                    <ul class="seo-tags-list">
+                        <li>💌 <strong>Wedding Invitations</strong> & Save-the-Dates</li>
+                        <li>📸 <strong>Instagram</strong> & TikTok Aesthetics</li>
+                        <li>✨ <strong>Brand Logos</strong> & Watermarks</li>
+                        <li>🖋️ <strong>Tattoo Designs</strong> & Stencils</li>
+                        <li>🎨 <strong>Digital Art</strong> & Custom Merchandise</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script type="module" src="js/main.js"></script>
+
+</body>
+
+</html>
